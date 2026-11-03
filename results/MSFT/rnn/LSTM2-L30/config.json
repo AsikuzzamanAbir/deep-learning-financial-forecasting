@@ -1,0 +1,72 @@
+{
+  "name": "LSTM2-L30",
+  "arch": "lstm",
+  "features": "base",
+  "ticker": "MSFT",
+  "weight_decay": 0.0,
+  "layers": 2,
+  "hidden": 64,
+  "dropout": 0.2,
+  "lookback": 30,
+  "lr": 0.001,
+  "batch": 64,
+  "epochs": 100,
+  "patience": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "quick": false,
+  "feature_list": [
+    "ret_close",
+    "ret_overnight",
+    "hl_range",
+    "close_loc",
+    "vol_ratio"
+  ],
+  "n_params": 51521,
+  "shapes": [
+    [
+      "Input window",
+      [
+        64,
+        30,
+        5
+      ],
+      0
+    ],
+    [
+      "LSTM x2 (hidden 64)",
+      [
+        64,
+        30,
+        64
+      ],
+      51456
+    ],
+    [
+      "Last time step + dropout",
+      [
+        64,
+        64
+      ],
+      0
+    ],
+    [
+      "Linear head",
+      [
+        64,
+        1
+      ],
+      65
+    ],
+    [
+      "Total trainable",
+      "",
+      51521
+    ]
+  ]
+}

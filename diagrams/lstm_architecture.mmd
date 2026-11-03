@@ -1,0 +1,6 @@
+flowchart LR
+  X["Input window<br/>B × 30 × 5"] --> L1["LSTM layer 1<br/>hidden 64<br/>B × 30 × 64<br/>18,176 params"]
+  L1 -->|"dropout 0.2"| L2["LSTM layer 2<br/>hidden 64<br/>B × 30 × 64<br/>33,280 params"]
+  L2 --> T["Last step h_t<br/>B × 64"]
+  T -->|"dropout 0.2"| O["Linear 64→1<br/>65 params<br/>B × 1"]
+  O --> Y["r̂ = ŷ·σ + μ<br/>Ĉ = C_t · exp(r̂)"]

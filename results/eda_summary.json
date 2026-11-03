@@ -1,0 +1,32 @@
+{
+  "close_price": {
+    "min": 5.744147,
+    "max": 285.413116,
+    "first": 6.400961,
+    "last": 271.122009
+  },
+  "log_return": {
+    "mean": 0.0009311759388344489,
+    "std": 0.017738660242465853,
+    "skew": -0.1501167599176437,
+    "excess_kurtosis": 6.141278688472122,
+    "min": -0.13770821331030714,
+    "min_date": "2020-03-16",
+    "max": 0.1426175141812136,
+    "max_date": "2025-04-09",
+    "share_up_days": 0.5306984837186179
+  },
+  "jarque_bera_p": 0.0,
+  "adf_close_price": {
+    "adf_stat": 1.353,
+    "p_value": 0.997
+  },
+  "adf_log_return": {
+    "adf_stat": -21.409,
+    "p_value": 0.0
+  },
+  "ljung_box_returns_lag10_p": 1.5585666118543746e-07,
+  "ljung_box_squared_returns_lag10_p": 1.2820903512092552e-188,
+  "lag1_autocorr_close": 0.9996909553871215,
+  "lag1_autocorr_return": -0.03122440884764825
+}

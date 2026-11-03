@@ -1,0 +1,21 @@
+{
+  "source": "Yahoo Finance via yfinance",
+  "yfinance_version": "1.7.0",
+  "ticker": "SPY",
+  "requested_start": "2010-01-01",
+  "requested_end_exclusive": "2026-01-01",
+  "first_date": "2010-01-04",
+  "last_date": "2025-12-31",
+  "rows": 4024,
+  "columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume"
+  ],
+  "price_adjustment": "auto_adjust=True (split- and dividend-adjusted OHLC)",
+  "downloaded_utc": "2026-11-03T12:48:53+00:00",
+  "sha256_adjusted_csv": "0103c9e4134baeb75e79d7589e4db93ba2550a1eba66deda839772c68fd5de3c",
+  "sha256_unadjusted_csv": "71dbacb51518a613e1705fd19e7cb9cd4e164dde1d8e634eb22a2e6f20531472"
+}

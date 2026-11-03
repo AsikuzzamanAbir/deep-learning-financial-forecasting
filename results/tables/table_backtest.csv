@@ -1,0 +1,6 @@
+strategy,CAGR_%,vol_%,Sharpe,max_drawdown_%,exposure_%,trades,final_value,random_timing_p
+Buy & hold,25.186,31.800,0.865,-33.361,100.000,1,3.835,
+LSTM 2-layer L=30 (selected): long if r̂>0,27.946,30.575,0.959,-33.361,93.302,89,4.370,0.051
+Linear reg. L=10: long if r̂>0,6.902,23.717,0.400,-29.252,62.533,796,1.491,
+Transformer: long if r̂>0,11.859,27.153,0.548,-36.320,74.337,311,1.955,
++ GARCH volatility: long if r̂>0,23.471,29.615,0.860,-33.361,91.114,101,3.531,

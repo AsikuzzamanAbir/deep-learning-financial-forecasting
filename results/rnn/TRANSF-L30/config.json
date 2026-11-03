@@ -1,0 +1,86 @@
+{
+  "name": "TRANSF-L30",
+  "arch": "transformer",
+  "features": "base",
+  "ticker": "AAPL",
+  "weight_decay": 0.0,
+  "layers": 2,
+  "hidden": 32,
+  "dropout": 0.2,
+  "lookback": 30,
+  "lr": 0.001,
+  "batch": 64,
+  "epochs": 100,
+  "patience": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "quick": false,
+  "feature_list": [
+    "ret_close",
+    "ret_overnight",
+    "hl_range",
+    "close_loc",
+    "vol_ratio"
+  ],
+  "n_params": 25505,
+  "shapes": [
+    [
+      "Input window",
+      [
+        64,
+        30,
+        5
+      ],
+      0
+    ],
+    [
+      "Linear embedding (embed)",
+      [
+        64,
+        30,
+        32
+      ],
+      192
+    ],
+    [
+      "Transformer encoder x2",
+      [
+        64,
+        30,
+        32
+      ],
+      17088
+    ],
+    [
+      "Last time step + dropout",
+      [
+        64,
+        32
+      ],
+      0
+    ],
+    [
+      "Linear head",
+      [
+        64,
+        1
+      ],
+      33
+    ],
+    [
+      "Learned positional embedding",
+      "",
+      8192
+    ],
+    [
+      "Total trainable",
+      "",
+      25505
+    ]
+  ]
+}

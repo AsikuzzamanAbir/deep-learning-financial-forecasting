@@ -1,0 +1,72 @@
+{
+  "name": "LSTM2-L30-H128",
+  "arch": "lstm",
+  "features": "base",
+  "ticker": "AAPL",
+  "weight_decay": 0.0,
+  "layers": 2,
+  "hidden": 128,
+  "dropout": 0.2,
+  "lookback": 30,
+  "lr": 0.001,
+  "batch": 64,
+  "epochs": 100,
+  "patience": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "quick": false,
+  "feature_list": [
+    "ret_close",
+    "ret_overnight",
+    "hl_range",
+    "close_loc",
+    "vol_ratio"
+  ],
+  "n_params": 201345,
+  "shapes": [
+    [
+      "Input window",
+      [
+        64,
+        30,
+        5
+      ],
+      0
+    ],
+    [
+      "LSTM x2 (hidden 128)",
+      [
+        64,
+        30,
+        128
+      ],
+      201216
+    ],
+    [
+      "Last time step + dropout",
+      [
+        64,
+        128
+      ],
+      0
+    ],
+    [
+      "Linear head",
+      [
+        64,
+        1
+      ],
+      129
+    ],
+    [
+      "Total trainable",
+      "",
+      201345
+    ]
+  ]
+}

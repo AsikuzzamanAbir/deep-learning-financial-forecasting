@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph S1["1 · Data"]
+    direction LR
+    A["Yahoo Finance<br/>AAPL daily OHLCV<br/>2010–2025, 4,024 days"] --> B["Freeze CSV<br/>+ SHA-256"] --> C["Integrity checks<br/>+ EDA"] --> D["5 stationary<br/>features"] --> E["Target: next-day<br/>log return"]
+  end
+  subgraph S2["2 · Leakage-free preparation"]
+    direction LR
+    F["Walk-forward split<br/>6 folds, test 2020–2025"] --> G["Scaler fitted on<br/>training years only"] --> H["Sliding windows<br/>L = 10 / 30 / 60"]
+  end
+  subgraph S3["3 · Models"]
+    direction LR
+    I["Baselines<br/>Naive · Mean · SMA · EMA · LR"]
+    J["Neural models × 5 seeds<br/>LSTM · GRU · CNN-LSTM · Transformer"]
+  end
+  subgraph S4["4 · Evaluation"]
+    direction LR
+    K["Price forecast<br/>Ĉ = C_t · exp(r̂)"] --> L["MAE · RMSE · MAPE<br/>DA · R²oos · DM test"] --> M["Ablation · failure cases<br/>backtest · MSFT / SPY"]
+  end
+  E --> F
+  H --> I & J
+  I & J --> K

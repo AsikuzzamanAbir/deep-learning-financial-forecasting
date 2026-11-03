@@ -1,0 +1,24 @@
+# 2026-11-03T18:13:45 | python 3.11.18 | aaaooz
+# command: python src\04_reproduce_baselines.py
+Dataset SHA-256 dd67bd0ca1ddfa00... matches frozen copy: True
+model     year  days  max |diff| (USD)     RMSE   MAPE %  status
+LR-L10    2020   253          1.42e-14   2.5580   2.0801  OK
+LR-L10    2021   252          2.84e-14   2.1725   1.2222  OK
+LR-L10    2022   251          2.84e-14   3.3655   1.7869  OK
+LR-L10    2023   250          5.68e-14   2.1307   0.9848  OK
+LR-L10    2024   252          5.68e-14   2.9668   1.0762  OK
+LR-L10    2025   250          5.68e-14   4.3914   1.3320  OK
+LR-L30    2020   253          2.84e-14   2.5970   2.1486  OK
+LR-L30    2021   252          2.84e-14   2.2470   1.2759  OK
+LR-L30    2022   251          2.84e-14   3.4380   1.8242  OK
+LR-L30    2023   250          5.68e-14   2.1868   1.0020  OK
+LR-L30    2024   252          5.68e-14   2.9938   1.1045  OK
+LR-L30    2025   250          5.68e-14   4.4422   1.3739  OK
+LR-L60    2020   253          1.42e-14   2.6800   2.2537  OK
+LR-L60    2021   252          2.84e-14   2.2984   1.3141  OK
+LR-L60    2022   251          2.84e-14   3.5496   1.8913  OK
+LR-L60    2023   250          5.68e-14   2.2651   1.0528  OK
+LR-L60    2024   252          5.68e-14   3.0809   1.1507  OK
+LR-L60    2025   250          5.68e-14   4.5209   1.4408  OK
+
+All reproduced predictions match the saved predictions: True

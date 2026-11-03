@@ -1,0 +1,22 @@
+{
+  "rows": 4024,
+  "first_date": "2010-01-04",
+  "last_date": "2025-12-31",
+  "dates_strictly_increasing": true,
+  "duplicate_dates": 0,
+  "missing_values_per_column": {
+    "Open": 0,
+    "High": 0,
+    "Low": 0,
+    "Close": 0,
+    "Volume": 0
+  },
+  "non_positive_prices": 0,
+  "zero_volume_days": 0,
+  "high_below_low": 0,
+  "close_outside_high_low": 0,
+  "weekdays_without_data": 149,
+  "weekdays_without_data_note": "expected ~9-10 US market holidays per year",
+  "largest_calendar_gap_days": 5,
+  "largest_gap_ends_on": "2012-10-31"
+}

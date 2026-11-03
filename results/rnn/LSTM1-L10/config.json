@@ -1,0 +1,69 @@
+{
+  "name": "LSTM1-L10",
+  "arch": "lstm",
+  "layers": 1,
+  "hidden": 64,
+  "dropout": 0.2,
+  "lookback": 10,
+  "lr": 0.001,
+  "batch": 64,
+  "epochs": 100,
+  "patience": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "quick": false,
+  "features": [
+    "ret_close",
+    "ret_overnight",
+    "hl_range",
+    "close_loc",
+    "vol_ratio"
+  ],
+  "n_params": 18241,
+  "shapes": [
+    [
+      "Input window",
+      [
+        64,
+        10,
+        5
+      ],
+      0
+    ],
+    [
+      "LSTM x1 (hidden 64)",
+      [
+        64,
+        10,
+        64
+      ],
+      18176
+    ],
+    [
+      "Last time step + dropout",
+      [
+        64,
+        64
+      ],
+      0
+    ],
+    [
+      "Linear head",
+      [
+        64,
+        1
+      ],
+      65
+    ],
+    [
+      "Total trainable",
+      "",
+      18241
+    ]
+  ]
+}

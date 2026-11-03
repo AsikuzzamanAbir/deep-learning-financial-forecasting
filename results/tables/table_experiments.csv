@@ -1,0 +1,17 @@
+name,label,arch,layers,hidden,dropout,lookback,lr,features,n_params,fits,mean_best_epoch,share_best_epoch_1
+CNNLSTM-L30,CNN-LSTM,cnnlstm,1,64,0.200,30,0.001,base,25665,30,5.767,0.500
+GRU2-L30,GRU 2-layer,gru,2,64,0.200,30,0.001,base,38657,30,7.400,0.300
+LSTM1-L10,LSTM 1-layer L=10,lstm,1,64,0.200,10,0.001,base,18241,30,5.833,0.600
+LSTM1-L30,LSTM 1-layer L=30,lstm,1,64,0.200,30,0.001,base,18241,30,6.067,0.600
+LSTM1-L60,LSTM 1-layer L=60,lstm,1,64,0.200,60,0.001,base,18241,30,6.100,0.533
+LSTM2-L10,LSTM 2-layer L=10,lstm,2,64,0.200,10,0.001,base,51521,30,5.267,0.400
+LSTM2-L30,LSTM 2-layer L=30 (selected),lstm,2,64,0.200,30,0.001,base,51521,30,5.867,0.433
+LSTM2-L30-D0,Dropout 0.0,lstm,2,64,0.000,30,0.001,base,51521,30,4.900,0.433
+LSTM2-L30-D04,Dropout 0.4,lstm,2,64,0.400,30,0.001,base,51521,30,6.233,0.467
+LSTM2-L30-GARCH,+ GARCH volatility,lstm,2,64,0.200,30,0.001,base+garch,51777,30,6.167,0.367
+LSTM2-L30-H128,Hidden 128,lstm,2,128,0.200,30,0.001,base,201345,30,4.467,0.433
+LSTM2-L30-H32,Hidden 32,lstm,2,32,0.200,30,0.001,base,13473,30,7.100,0.333
+LSTM2-L30-LR1e-4,Learning rate 1e-4,lstm,2,64,0.200,30,0.000,base,51521,30,23.733,0.433
+LSTM2-L30-RETONLY,Returns only,lstm,2,64,0.200,30,0.001,ret_only,50497,30,10.067,0.233
+LSTM2-L60,LSTM 2-layer L=60,lstm,2,64,0.200,60,0.001,base,51521,30,6.033,0.433
+TRANSF-L30,Transformer,transformer,2,32,0.200,30,0.001,base,25505,30,7.000,0.067

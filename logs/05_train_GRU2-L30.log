@@ -1,0 +1,48 @@
+# 2026-11-03T18:29:58 | python 3.11.18 | aaaooz
+# command: python src\05_train_rnn.py --lookback 30 --name GRU2-L30 --arch gru --layers 2
+Config: {'name': 'GRU2-L30', 'arch': 'gru', 'features': 'base', 'ticker': 'AAPL', 'weight_decay': 0.0, 'layers': 2, 'hidden': 64, 'dropout': 0.2, 'lookback': 30, 'lr': 0.001, 'batch': 64, 'epochs': 100, 'patience': 10, 'seeds': [0, 1, 2, 3, 4], 'quick': False} | device: cuda
+
+Architecture (B = batch):
+  Input window                             (64, 30, 5)             0 params
+  GRU x2 (hidden 64)                       (64, 30, 64)       38,592 params
+  Last time step + dropout                 (64, 64)                0 params
+  Linear head                              (64, 1)                65 params
+  Total trainable                                             38,657 params
+  year 2020 seed 0: best epoch   1 | val MSE 1.0679 | test MAPE 2.0551% DA 0.545 R2oos -0.0037 | 1.5s
+  year 2020 seed 1: best epoch   1 | val MSE 1.0743 | test MAPE 2.0530% DA 0.530 R2oos -0.0030 | 1.3s
+  year 2020 seed 2: best epoch   1 | val MSE 1.0675 | test MAPE 2.0513% DA 0.545 R2oos -0.0026 | 1.3s
+  year 2020 seed 3: best epoch   2 | val MSE 1.0699 | test MAPE 2.0507% DA 0.534 R2oos -0.0078 | 1.4s
+  year 2020 seed 4: best epoch   1 | val MSE 1.0653 | test MAPE 2.0452% DA 0.542 R2oos +0.0006 | 1.3s
+  year 2021 seed 0: best epoch   1 | val MSE 3.3061 | test MAPE 1.2120% DA 0.532 R2oos -0.0022 | 1.4s
+  year 2021 seed 1: best epoch   1 | val MSE 3.3127 | test MAPE 1.2104% DA 0.532 R2oos +0.0024 | 1.4s
+  year 2021 seed 2: best epoch   1 | val MSE 3.3133 | test MAPE 1.2130% DA 0.532 R2oos -0.0020 | 1.4s
+  year 2021 seed 3: best epoch   1 | val MSE 3.3136 | test MAPE 1.2130% DA 0.528 R2oos -0.0012 | 1.5s
+  year 2021 seed 4: best epoch   2 | val MSE 3.3110 | test MAPE 1.2107% DA 0.552 R2oos +0.0044 | 1.6s
+  year 2022 seed 0: best epoch  22 | val MSE 0.7708 | test MAPE 1.7921% DA 0.482 R2oos -0.0608 | 4.5s
+  year 2022 seed 1: best epoch  20 | val MSE 0.7622 | test MAPE 1.7507% DA 0.494 R2oos -0.0076 | 4.3s
+  year 2022 seed 2: best epoch  12 | val MSE 0.7692 | test MAPE 1.7425% DA 0.490 R2oos +0.0056 | 3.2s
+  year 2022 seed 3: best epoch  14 | val MSE 0.7702 | test MAPE 1.7595% DA 0.490 R2oos -0.0055 | 3.6s
+  year 2022 seed 4: best epoch  22 | val MSE 0.7674 | test MAPE 1.7499% DA 0.490 R2oos -0.0110 | 4.6s
+  year 2023 seed 0: best epoch  13 | val MSE 1.6059 | test MAPE 0.9774% DA 0.528 R2oos +0.0144 | 3.6s
+  year 2023 seed 1: best epoch   9 | val MSE 1.6071 | test MAPE 0.9762% DA 0.544 R2oos +0.0082 | 3.0s
+  year 2023 seed 2: best epoch   7 | val MSE 1.6032 | test MAPE 0.9789% DA 0.536 R2oos -0.0018 | 2.7s
+  year 2023 seed 3: best epoch  13 | val MSE 1.6007 | test MAPE 0.9820% DA 0.488 R2oos +0.0089 | 3.7s
+  year 2023 seed 4: best epoch   8 | val MSE 1.6037 | test MAPE 0.9741% DA 0.564 R2oos +0.0138 | 2.8s
+  year 2024 seed 0: best epoch  10 | val MSE 0.4944 | test MAPE 1.0490% DA 0.512 R2oos -0.0157 | 3.4s
+  year 2024 seed 1: best epoch  12 | val MSE 0.4953 | test MAPE 1.0528% DA 0.516 R2oos -0.0235 | 3.9s
+  year 2024 seed 2: best epoch  11 | val MSE 0.4962 | test MAPE 1.0466% DA 0.508 R2oos -0.0121 | 3.7s
+  year 2024 seed 3: best epoch  15 | val MSE 0.4954 | test MAPE 1.0440% DA 0.516 R2oos -0.0139 | 4.3s
+  year 2024 seed 4: best epoch  12 | val MSE 0.4953 | test MAPE 1.0450% DA 0.532 R2oos -0.0167 | 3.7s
+  year 2025 seed 0: best epoch   2 | val MSE 0.6403 | test MAPE 1.2828% DA 0.500 R2oos -0.0000 | 2.2s
+  year 2025 seed 1: best epoch   2 | val MSE 0.6405 | test MAPE 1.2825% DA 0.516 R2oos -0.0016 | 2.2s
+  year 2025 seed 2: best epoch   1 | val MSE 0.6409 | test MAPE 1.2764% DA 0.520 R2oos +0.0061 | 2.0s
+  year 2025 seed 3: best epoch   2 | val MSE 0.6434 | test MAPE 1.2802% DA 0.512 R2oos +0.0037 | 2.2s
+  year 2025 seed 4: best epoch   3 | val MSE 0.6435 | test MAPE 1.2830% DA 0.496 R2oos -0.0013 | 2.3s
+
+Mean over years and seeds (train / val / test):
+        MAPE     DA  R2_oos  pred_std  true_std
+split                                          
+train 1.2074 0.5322  0.0356    0.0019    0.0173
+val   1.3620 0.5399  0.0086    0.0014    0.0185
+test  1.3880 0.5201 -0.0042    0.0016    0.0191
+Total time 82s

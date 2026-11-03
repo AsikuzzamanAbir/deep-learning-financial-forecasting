@@ -1,0 +1,21 @@
+{
+  "source": "Yahoo Finance via yfinance",
+  "yfinance_version": "1.7.0",
+  "ticker": "MSFT",
+  "requested_start": "2010-01-01",
+  "requested_end_exclusive": "2026-01-01",
+  "first_date": "2010-01-04",
+  "last_date": "2025-12-31",
+  "rows": 4024,
+  "columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume"
+  ],
+  "price_adjustment": "auto_adjust=True (split- and dividend-adjusted OHLC)",
+  "downloaded_utc": "2026-11-03T12:47:13+00:00",
+  "sha256_adjusted_csv": "f9326eeb75b0ee2c0e85a7e6df11efabdf6d126a5abc4cad4dfeed5aa81dc38f",
+  "sha256_unadjusted_csv": "c4db5aea1200d95bc8ba325d2375f270d0cb92e01ade33732373017f4bdb2716"
+}

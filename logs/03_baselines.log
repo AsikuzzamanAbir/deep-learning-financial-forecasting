@@ -1,0 +1,67 @@
+# 2026-11-03T18:13:42 | python 3.11.18 | aaaooz
+# command: python src\03_baselines.py
+Feature frame: 4003 days, 2010-02-02 -> 2025-12-30
+
+=== Test year 2020: train 2184 | val 252 | test 253 days
+  LR-L10: 51 parameters, train windows 2234
+  LR-L30: 151 parameters, train windows 2214
+  LR-L60: 301 parameters, train windows 2184
+
+=== Test year 2021: train 2436 | val 253 | test 252 days
+  LR-L10: 51 parameters, train windows 2486
+  LR-L30: 151 parameters, train windows 2466
+  LR-L60: 301 parameters, train windows 2436
+
+=== Test year 2022: train 2689 | val 252 | test 251 days
+  LR-L10: 51 parameters, train windows 2739
+  LR-L30: 151 parameters, train windows 2719
+  LR-L60: 301 parameters, train windows 2689
+
+=== Test year 2023: train 2941 | val 251 | test 250 days
+  LR-L10: 51 parameters, train windows 2991
+  LR-L30: 151 parameters, train windows 2971
+  LR-L60: 301 parameters, train windows 2941
+
+=== Test year 2024: train 3192 | val 250 | test 252 days
+  LR-L10: 51 parameters, train windows 3242
+  LR-L30: 151 parameters, train windows 3222
+  LR-L60: 301 parameters, train windows 3192
+
+=== Test year 2025: train 3442 | val 252 | test 250 days
+  LR-L10: 51 parameters, train windows 3492
+  LR-L30: 151 parameters, train windows 3472
+  LR-L60: 301 parameters, train windows 3442
+
+Pooled test metrics, all test years 2020-2025 (prices in USD, MAPE in %):
+   model    MAE   RMSE   MAPE     DA  R2_oos    N  DM_vs_naive   DM_p
+   Naive 2.1104 2.9852 1.3839    NaN -0.0000 1508          NaN    NaN
+HistMean 2.1057 2.9842 1.3820 0.5318  0.0015 1508      -0.2169 0.8283
+   SMA-5 3.3016 4.4809 2.1014 0.4993 -0.9827 1508       8.8890 0.0000
+   EMA-5 2.9804 4.0042 1.9040 0.4993 -0.6200 1508       7.7761 0.0000
+  LR-L10 2.1600 3.0319 1.4146 0.4960 -0.0243 1508       2.0837 0.0374
+  LR-L30 2.2214 3.0830 1.4558 0.5027 -0.0610 1508       3.2736 0.0011
+  LR-L60 2.3222 3.1639 1.5182 0.5020 -0.1151 1508       5.3727 0.0000
+
+MAPE (%) per test year:
+test_year  2020  2021  2022  2023  2024  2025
+model                                        
+Naive     2.044 1.216 1.738 0.982 1.041 1.277
+HistMean  2.041 1.213 1.747 0.974 1.035 1.276
+SMA-5     2.789 1.748 2.543 1.612 1.703 2.209
+EMA-5     2.564 1.590 2.356 1.451 1.532 1.927
+LR-L10    2.080 1.222 1.787 0.985 1.076 1.332
+LR-L30    2.149 1.276 1.824 1.002 1.105 1.374
+LR-L60    2.254 1.314 1.891 1.053 1.151 1.441
+
+LR mean over folds: train / validation / test
+               MAPE     DA  R2_oos
+model  split                      
+LR-L10 train 1.2056 0.5463  0.0433
+       val   1.3885 0.4987 -0.0256
+       test  1.4137 0.4961 -0.0267
+LR-L30 train 1.1928 0.5721  0.0843
+       val   1.4264 0.5139 -0.0677
+       test  1.4549 0.5027 -0.0638
+LR-L60 train 1.1740 0.5987  0.1444
+       val   1.4812 0.5132 -0.1161
+       test  1.5172 0.5020 -0.1158

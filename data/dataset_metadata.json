@@ -1,0 +1,21 @@
+{
+  "source": "Yahoo Finance via yfinance",
+  "yfinance_version": "1.7.0",
+  "ticker": "AAPL",
+  "requested_start": "2010-01-01",
+  "requested_end_exclusive": "2026-01-01",
+  "first_date": "2010-01-04",
+  "last_date": "2025-12-31",
+  "rows": 4024,
+  "columns": [
+    "Open",
+    "High",
+    "Low",
+    "Close",
+    "Volume"
+  ],
+  "price_adjustment": "auto_adjust=True (split- and dividend-adjusted OHLC)",
+  "downloaded_utc": "2026-11-03T12:07:16+00:00",
+  "sha256_adjusted_csv": "dd67bd0ca1ddfa00bd41457d3abc58c2859013f94ffa771285f32281288446ca",
+  "sha256_unadjusted_csv": "486b28ba1ed8be4f25b26594d9337bea2c9d40fe50be6b4aebb5d16aef35b11b"
+}

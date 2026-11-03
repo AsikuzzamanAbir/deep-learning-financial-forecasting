@@ -1,0 +1,50 @@
+# 2026-11-03T18:31:24 | python 3.11.18 | aaaooz
+# command: python src\05_train_rnn.py --lookback 30 --name CNNLSTM-L30 --arch cnnlstm --layers 1
+Config: {'name': 'CNNLSTM-L30', 'arch': 'cnnlstm', 'features': 'base', 'ticker': 'AAPL', 'weight_decay': 0.0, 'layers': 1, 'hidden': 64, 'dropout': 0.2, 'lookback': 30, 'lr': 0.001, 'batch': 64, 'epochs': 100, 'patience': 10, 'seeds': [0, 1, 2, 3, 4], 'quick': False} | device: cuda
+
+Architecture (B = batch):
+  Input window                             (64, 30, 5)             0 params
+  Conv1d (k=3, 32 ch)                      (64, 32, 30)          512 params
+  ReLU                                     (64, 32, 30)            0 params
+  LSTM x1 (hidden 64)                      (64, 30, 64)       25,088 params
+  Last time step + dropout                 (64, 64)                0 params
+  Linear head                              (64, 1)                65 params
+  Total trainable                                             25,665 params
+  year 2020 seed 0: best epoch   1 | val MSE 1.0718 | test MAPE 2.0474% DA 0.538 R2oos -0.0009 | 1.6s
+  year 2020 seed 1: best epoch   1 | val MSE 1.0603 | test MAPE 2.0455% DA 0.538 R2oos -0.0007 | 1.3s
+  year 2020 seed 2: best epoch   1 | val MSE 1.0612 | test MAPE 2.0463% DA 0.542 R2oos +0.0006 | 1.3s
+  year 2020 seed 3: best epoch   1 | val MSE 1.0660 | test MAPE 2.0540% DA 0.545 R2oos -0.0038 | 1.3s
+  year 2020 seed 4: best epoch   1 | val MSE 1.0661 | test MAPE 2.0475% DA 0.538 R2oos +0.0010 | 1.3s
+  year 2021 seed 0: best epoch  24 | val MSE 3.1892 | test MAPE 1.2563% DA 0.496 R2oos -0.0593 | 4.5s
+  year 2021 seed 1: best epoch   1 | val MSE 3.3139 | test MAPE 1.2109% DA 0.532 R2oos +0.0061 | 1.5s
+  year 2021 seed 2: best epoch   1 | val MSE 3.2999 | test MAPE 1.2109% DA 0.532 R2oos +0.0040 | 1.5s
+  year 2021 seed 3: best epoch   1 | val MSE 3.3105 | test MAPE 1.2087% DA 0.579 R2oos +0.0067 | 1.5s
+  year 2021 seed 4: best epoch  27 | val MSE 3.0938 | test MAPE 1.3414% DA 0.472 R2oos -0.1919 | 4.9s
+  year 2022 seed 0: best epoch  14 | val MSE 0.7645 | test MAPE 1.7708% DA 0.498 R2oos -0.0331 | 3.5s
+  year 2022 seed 1: best epoch  10 | val MSE 0.7706 | test MAPE 1.7545% DA 0.518 R2oos -0.0097 | 2.9s
+  year 2022 seed 2: best epoch   9 | val MSE 0.7652 | test MAPE 1.7557% DA 0.494 R2oos -0.0115 | 2.8s
+  year 2022 seed 3: best epoch  15 | val MSE 0.7653 | test MAPE 1.8164% DA 0.482 R2oos -0.0822 | 3.7s
+  year 2022 seed 4: best epoch  13 | val MSE 0.7634 | test MAPE 1.7435% DA 0.522 R2oos -0.0097 | 3.5s
+  year 2023 seed 0: best epoch   3 | val MSE 1.6106 | test MAPE 0.9794% DA 0.516 R2oos -0.0005 | 2.1s
+  year 2023 seed 1: best epoch  17 | val MSE 1.5836 | test MAPE 0.9831% DA 0.552 R2oos -0.0243 | 4.3s
+  year 2023 seed 2: best epoch   7 | val MSE 1.6065 | test MAPE 0.9797% DA 0.548 R2oos -0.0116 | 2.7s
+  year 2023 seed 3: best epoch   4 | val MSE 1.6111 | test MAPE 0.9802% DA 0.520 R2oos -0.0014 | 2.2s
+  year 2023 seed 4: best epoch   1 | val MSE 1.6037 | test MAPE 0.9883% DA 0.452 R2oos -0.0117 | 1.7s
+  year 2024 seed 0: best epoch   1 | val MSE 0.4983 | test MAPE 1.0337% DA 0.563 R2oos +0.0026 | 1.9s
+  year 2024 seed 1: best epoch   9 | val MSE 0.4987 | test MAPE 1.0683% DA 0.536 R2oos -0.0492 | 3.2s
+  year 2024 seed 2: best epoch   1 | val MSE 0.4960 | test MAPE 1.0339% DA 0.563 R2oos +0.0019 | 2.0s
+  year 2024 seed 3: best epoch   2 | val MSE 0.5005 | test MAPE 1.0407% DA 0.563 R2oos -0.0046 | 2.1s
+  year 2024 seed 4: best epoch   1 | val MSE 0.5013 | test MAPE 1.0352% DA 0.563 R2oos +0.0043 | 1.9s
+  year 2025 seed 0: best epoch   1 | val MSE 0.6462 | test MAPE 1.2845% DA 0.444 R2oos +0.0033 | 2.0s
+  year 2025 seed 1: best epoch   2 | val MSE 0.6401 | test MAPE 1.2817% DA 0.528 R2oos -0.0019 | 2.2s
+  year 2025 seed 2: best epoch   1 | val MSE 0.6435 | test MAPE 1.2772% DA 0.528 R2oos +0.0009 | 2.1s
+  year 2025 seed 3: best epoch   2 | val MSE 0.6481 | test MAPE 1.2828% DA 0.524 R2oos -0.0030 | 2.2s
+  year 2025 seed 4: best epoch   1 | val MSE 0.6439 | test MAPE 1.2828% DA 0.472 R2oos +0.0011 | 2.1s
+
+Mean over years and seeds (train / val / test):
+        MAPE     DA  R2_oos  pred_std  true_std
+split                                          
+train 1.2008 0.5381  0.0476    0.0019    0.0173
+val   1.3593 0.5397  0.0114    0.0020    0.0185
+test  1.3947 0.5233 -0.0160    0.0019    0.0191
+Total time 74s

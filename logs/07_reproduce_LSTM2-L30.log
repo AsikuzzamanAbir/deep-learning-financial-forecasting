@@ -1,0 +1,35 @@
+# 2026-11-03T18:50:47 | python 3.11.18 | aaaooz
+# command: python src\07_reproduce_rnn.py --name LSTM2-L30
+checkpoint        days  max |diff| USD   MAPE %  status
+seed0_2020         253        1.42e-14   2.0474  OK
+seed0_2021         252        2.84e-14   1.2129  OK
+seed0_2022         251        2.84e-14   1.9100  OK
+seed0_2023         250        5.68e-14   0.9812  OK
+seed0_2024         252        2.84e-14   1.0324  OK
+seed0_2025         250        5.68e-14   1.2791  OK
+seed1_2020         253        2.84e-14   2.0464  OK
+seed1_2021         252        2.84e-14   1.2107  OK
+seed1_2022         251        2.84e-14   1.8425  OK
+seed1_2023         250        5.68e-14   0.9844  OK
+seed1_2024         252        5.68e-14   1.0386  OK
+seed1_2025         250        5.68e-14   1.2798  OK
+seed2_2020         253        1.42e-14   2.0448  OK
+seed2_2021         252        2.84e-14   1.2126  OK
+seed2_2022         251        2.84e-14   1.8027  OK
+seed2_2023         250        2.84e-14   0.9819  OK
+seed2_2024         252        5.68e-14   1.0325  OK
+seed2_2025         250        5.68e-14   1.2766  OK
+seed3_2020         253        1.42e-14   2.0468  OK
+seed3_2021         252        2.84e-14   1.2109  OK
+seed3_2022         251        2.84e-14   1.7617  OK
+seed3_2023         250        5.68e-14   0.9829  OK
+seed3_2024         252        5.68e-14   1.0353  OK
+seed3_2025         250        5.68e-14   1.2781  OK
+seed4_2020         253        1.42e-14   2.0424  OK
+seed4_2021         252        2.84e-14   1.2113  OK
+seed4_2022         251        2.84e-14   1.8564  OK
+seed4_2023         250        5.68e-14   0.9795  OK
+seed4_2024         252        5.68e-14   1.0352  OK
+seed4_2025         250        5.68e-14   1.2791  OK
+
+All reproduced predictions match the saved predictions: True

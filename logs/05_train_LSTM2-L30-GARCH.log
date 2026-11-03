@@ -1,0 +1,54 @@
+# 2026-11-03T18:36:14 | python 3.11.18 | aaaooz
+# command: python src\05_train_rnn.py --lookback 30 --name LSTM2-L30-GARCH --layers 2 --features base+garch
+Config: {'name': 'LSTM2-L30-GARCH', 'arch': 'lstm', 'features': 'base+garch', 'ticker': 'AAPL', 'weight_decay': 0.0, 'layers': 2, 'hidden': 64, 'dropout': 0.2, 'lookback': 30, 'lr': 0.001, 'batch': 64, 'epochs': 100, 'patience': 10, 'seeds': [0, 1, 2, 3, 4], 'quick': False} | device: cuda
+
+Architecture (B = batch):
+  Input window                             (64, 30, 6)             0 params
+  LSTM x2 (hidden 64)                      (64, 30, 64)       51,712 params
+  Last time step + dropout                 (64, 64)                0 params
+  Linear head                              (64, 1)                65 params
+  Total trainable                                             51,777 params
+  GARCH(1,1) fitted on training years for 2020: omega 0.1909 alpha 0.1016 beta 0.8298 (persistence 0.9314)
+  year 2020 seed 0: best epoch   1 | val MSE 1.0629 | test MAPE 2.0395% DA 0.545 R2oos +0.0015 | 1.5s
+  year 2020 seed 1: best epoch   1 | val MSE 1.0679 | test MAPE 2.0433% DA 0.530 R2oos +0.0013 | 1.3s
+  year 2020 seed 2: best epoch   1 | val MSE 1.0583 | test MAPE 2.0418% DA 0.542 R2oos +0.0032 | 1.3s
+  year 2020 seed 3: best epoch   1 | val MSE 1.0616 | test MAPE 2.0425% DA 0.553 R2oos +0.0009 | 1.4s
+  year 2020 seed 4: best epoch   1 | val MSE 1.0630 | test MAPE 2.0424% DA 0.538 R2oos +0.0011 | 1.4s
+  GARCH(1,1) fitted on training years for 2021: omega 0.1821 alpha 0.1023 beta 0.8325 (persistence 0.9348)
+  year 2021 seed 0: best epoch   1 | val MSE 3.2939 | test MAPE 1.2092% DA 0.532 R2oos +0.0066 | 1.5s
+  year 2021 seed 1: best epoch   1 | val MSE 3.2978 | test MAPE 1.2092% DA 0.532 R2oos +0.0058 | 1.5s
+  year 2021 seed 2: best epoch   1 | val MSE 3.2917 | test MAPE 1.2102% DA 0.532 R2oos +0.0062 | 1.5s
+  year 2021 seed 3: best epoch   1 | val MSE 3.3057 | test MAPE 1.2105% DA 0.548 R2oos +0.0055 | 1.5s
+  year 2021 seed 4: best epoch   2 | val MSE 3.3068 | test MAPE 1.2084% DA 0.540 R2oos +0.0054 | 1.6s
+  GARCH(1,1) fitted on training years for 2022: omega 0.1867 alpha 0.1234 beta 0.8201 (persistence 0.9434)
+  year 2022 seed 0: best epoch  18 | val MSE 0.7561 | test MAPE 1.7902% DA 0.478 R2oos -0.0582 | 4.2s
+  year 2022 seed 1: best epoch  13 | val MSE 0.7492 | test MAPE 1.7797% DA 0.474 R2oos -0.0337 | 3.4s
+  year 2022 seed 2: best epoch  13 | val MSE 0.7656 | test MAPE 1.7580% DA 0.478 R2oos -0.0132 | 3.4s
+  year 2022 seed 3: best epoch  12 | val MSE 0.7470 | test MAPE 1.7565% DA 0.490 R2oos -0.0101 | 3.3s
+  year 2022 seed 4: best epoch  23 | val MSE 0.7356 | test MAPE 1.8244% DA 0.478 R2oos -0.1063 | 4.9s
+  GARCH(1,1) fitted on training years for 2023: omega 0.1823 alpha 0.1181 beta 0.8248 (persistence 0.9428)
+  year 2023 seed 0: best epoch   9 | val MSE 1.6068 | test MAPE 0.9765% DA 0.552 R2oos +0.0178 | 3.1s
+  year 2023 seed 1: best epoch   8 | val MSE 1.5947 | test MAPE 0.9808% DA 0.532 R2oos +0.0074 | 2.9s
+  year 2023 seed 2: best epoch   7 | val MSE 1.5974 | test MAPE 0.9772% DA 0.564 R2oos +0.0121 | 2.7s
+  year 2023 seed 3: best epoch   9 | val MSE 1.5979 | test MAPE 0.9796% DA 0.544 R2oos +0.0157 | 3.1s
+  year 2023 seed 4: best epoch   8 | val MSE 1.5989 | test MAPE 0.9745% DA 0.564 R2oos +0.0161 | 2.9s
+  GARCH(1,1) fitted on training years for 2024: omega 0.1666 alpha 0.1111 beta 0.8396 (persistence 0.9508)
+  year 2024 seed 0: best epoch   8 | val MSE 0.4979 | test MAPE 1.0437% DA 0.528 R2oos -0.0061 | 3.2s
+  year 2024 seed 1: best epoch   4 | val MSE 0.4985 | test MAPE 1.0373% DA 0.556 R2oos +0.0015 | 2.4s
+  year 2024 seed 2: best epoch  11 | val MSE 0.4962 | test MAPE 1.0293% DA 0.556 R2oos +0.0026 | 3.6s
+  year 2024 seed 3: best epoch  14 | val MSE 0.4976 | test MAPE 1.0374% DA 0.544 R2oos -0.0069 | 4.2s
+  year 2024 seed 4: best epoch   8 | val MSE 0.4969 | test MAPE 1.0359% DA 0.516 R2oos -0.0020 | 3.1s
+  GARCH(1,1) fitted on training years for 2025: omega 0.1556 alpha 0.1067 beta 0.8448 (persistence 0.9515)
+  year 2025 seed 0: best epoch   2 | val MSE 0.6410 | test MAPE 1.2801% DA 0.500 R2oos +0.0015 | 2.3s
+  year 2025 seed 1: best epoch   1 | val MSE 0.6413 | test MAPE 1.2801% DA 0.500 R2oos +0.0004 | 2.1s
+  year 2025 seed 2: best epoch   1 | val MSE 0.6404 | test MAPE 1.2795% DA 0.524 R2oos -0.0007 | 2.0s
+  year 2025 seed 3: best epoch   2 | val MSE 0.6410 | test MAPE 1.2804% DA 0.500 R2oos -0.0017 | 2.2s
+  year 2025 seed 4: best epoch   3 | val MSE 0.6414 | test MAPE 1.2812% DA 0.508 R2oos +0.0027 | 2.5s
+
+Mean over years and seeds (train / val / test):
+        MAPE     DA  R2_oos  pred_std  true_std
+split                                          
+train 1.2073 0.5372  0.0341    0.0017    0.0173
+val   1.3584 0.5385  0.0139    0.0013    0.0185
+test  1.3880 0.5258 -0.0041    0.0016    0.0191
+Total time 78s
