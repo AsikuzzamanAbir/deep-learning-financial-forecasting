@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AsikuzzamanAbir/deep-learning-financial-forecasting/blob/main/colab_demo.ipynb)
 
-**CSE 414 project, University of Asia Pacific** · Afia Jahin (23101033), Md. Saidul Islam (23101044), Safia Hossain (23101053)
+**CSE 414 project, University of Asia Pacific** · S.M. Asikuzzaman Abir (23101022), Md. Saidul Islam (23101044), Safia Hossain (23101053)
 
 Next-day AAPL closing-price forecasting with LSTM. The model predicts the next-day log return from the last 30 days of five OHLCV-based features; the price forecast is today's close × exp(predicted return). Every model is tested with an expanding-window walk-forward protocol (6 folds, test years 2020–2025, 1,508 test days) and compared with the naive forecast using the Diebold–Mariano test.
 
